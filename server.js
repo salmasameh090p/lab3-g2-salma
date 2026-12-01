@@ -1,12 +1,6 @@
 import express from "express";
 import { connectDB } from "./db.js";
-import {
-  handleGetAll,
-  handleGetOne,
-  handleCreate,
-  handleUpdate,
-  handleDelete,
-} from "./controllers/listingController.js";
+import listingRoutes from "./routes/listingRoutes.js";
 
 const app = express();
 
@@ -21,21 +15,13 @@ app.use((req, res, next) => {
 // Read JSON request bodies into req.body
 app.use(express.json());
 
-// Moved to models/Listing.js
-
-// Moved to controllers/listingController.js
-
 // ========== ROUTES ==========
 
 app.get("/", (req, res) => {
   res.send("Welcome to ebd bn'b");
 });
 
-app.get("/api/listings", handleGetAll);
-app.get("/api/listings/:id", handleGetOne);
-app.post("/api/listings", handleCreate);
-app.put("/api/listings/:id", handleUpdate);
-app.delete("/api/listings/:id", handleDelete);
+app.use("/api/listings", listingRoutes);
 
 // ========== START ==========
 
