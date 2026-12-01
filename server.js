@@ -1,5 +1,6 @@
 import express from "express";
 import mongoose from "mongoose";
+import { connectDB } from "./db.js";
 
 const app = express();
 
@@ -13,20 +14,6 @@ app.use((req, res, next) => {
 
 // Read JSON request bodies into req.body
 app.use(express.json());
-
-// ========== DATABASE ==========
-
-async function connectDB() {
-  // Atlas is far away: this can take a few seconds
-  console.log("Connecting to MongoDB...");
-
-  // The connection string, from .env
-  const uri = process.env.MONGODB_URI;
-
-  // dbName picks the database inside your cluster
-  await mongoose.connect(uri, { dbName: "ebd-bnb" });
-  console.log("Connected to MongoDB");
-}
 
 // ========== MODEL ==========
 
