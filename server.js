@@ -1,6 +1,12 @@
 import express from "express";
-import mongoose from "mongoose";
 import { connectDB } from "./db.js";
+import {
+  getAllListings,
+  getListingById,
+  addListing,
+  updateListing,
+  removeListing,
+} from "./models/Listing.js";
 
 const app = express();
 
@@ -15,42 +21,7 @@ app.use((req, res, next) => {
 // Read JSON request bodies into req.body
 app.use(express.json());
 
-// ========== MODEL ==========
-
-// The shape of one listing
-const listingSchema = new mongoose.Schema({
-  title: { type: String, required: true },
-  pricePerNight: { type: Number, required: true },
-});
-
-// The model: our handle on the "listings" collection
-const Listing = mongoose.model("Listing", listingSchema);
-
-async function getAllListings() {
-  return Listing.find();
-}
-
-async function getListingById(id) {
-  // "abc" can never be an _id: not found
-  if (!mongoose.isValidObjectId(id)) return null;
-  return Listing.findById(id);
-}
-
-async function addListing(data) {
-  // The schema keeps only the fields it knows
-  return Listing.create(data);
-}
-
-async function updateListing(id, data) {
-  if (!mongoose.isValidObjectId(id)) return null;
-  // new: true sends back the listing after the update
-  return Listing.findByIdAndUpdate(id, data, { new: true });
-}
-
-async function removeListing(id) {
-  if (!mongoose.isValidObjectId(id)) return null;
-  return Listing.findByIdAndDelete(id);
-}
+// Moved to models/Listing.js
 
 // ========== CONTROLLERS ==========
 
